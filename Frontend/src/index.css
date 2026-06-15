@@ -1,0 +1,78 @@
+:root {
+  --primary-color: #00e5ff;
+  --secondary-color: #ff3df2;
+  --tertiary-color: #a3ff12;
+  --warning-color: #ffb000;
+  --red: #ff4d6d;
+  --maroon: #ff8a00;
+  --text-dark: #edf7ff;
+  --primary-blue: #38bdf8;
+  --primary-green: #35ff9f;
+  --text-gray: #98abc2;
+  --accent-gray: #243244;
+  --background: #080b12;
+  --surface: rgba(11, 16, 27, 0.88);
+  --surface-strong: rgba(14, 21, 35, 0.96);
+  --border-gray: rgba(134, 239, 255, 0.18);
+  --error-background: rgba(255, 77, 109, 0.13);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --background-secondary: rgba(255, 255, 255, 0.06);
+  --ddhover: rgba(0, 229, 255, 0.16);
+  --shadow-light: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-medium: 0 18px 45px rgba(0, 0, 0, 0.36);
+  --shadow-dark: 0 30px 90px rgba(0, 0, 0, 0.6);
+  --transition: all 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gradient-primary: linear-gradient(135deg, #00e5ff 0%, #7c3aed 45%, #ff3df2 100%);
+  --gradient-success: linear-gradient(135deg, #35ff9f 0%, #00e5ff 100%);
+  --gradient-hot: linear-gradient(135deg, #ffb000 0%, #ff3df2 100%);
+  --glass-effect: rgba(8, 11, 18, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.14);
+}
+
+html, body, #root{ 
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 10pt;
+  background: #05070d;
+  color: var(--text-dark);
+}
+
+:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-primary);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gradient-hot);
+  background-clip: padding-box;
+}
+
+.progress {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  z-index: 999;
+  background: url("/loading.gif") no-repeat center center rgba(0, 0, 0, 0.55);
+  background-size: 50px 50px;
+  backdrop-filter: blur(4px);
+}

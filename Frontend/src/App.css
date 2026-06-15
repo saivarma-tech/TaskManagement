@@ -1,0 +1,302 @@
+.app {
+    width: 100%;
+    min-height: 100vh;
+    background:
+        linear-gradient(120deg, rgba(0, 229, 255, 0.08), transparent 25%),
+        linear-gradient(240deg, rgba(255, 61, 242, 0.12), transparent 28%),
+        radial-gradient(circle at 50% 120%, rgba(163, 255, 18, 0.16), transparent 28%),
+        #05070d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    color: var(--text-dark);
+}
+
+.app::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+    animation: gridMove 18s linear infinite;
+}
+
+.login-orbit {
+    position: absolute;
+    border: 1px solid rgba(0, 229, 255, 0.18);
+    border-radius: 50%;
+    filter: drop-shadow(0 0 28px rgba(0, 229, 255, 0.22));
+}
+
+.login-orbit-one {
+    width: 560px;
+    height: 560px;
+    left: -160px;
+    top: -170px;
+    animation: spin 22s linear infinite;
+}
+
+.login-orbit-two {
+    width: 460px;
+    height: 460px;
+    right: -140px;
+    bottom: -130px;
+    border-color: rgba(255, 61, 242, 0.22);
+    animation: spin 28s linear infinite reverse;
+}
+
+.login-orbit::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    position: absolute;
+    top: 18%;
+    right: 14%;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    box-shadow: 0 0 26px rgba(255, 61, 242, 0.9);
+}
+
+.login-particles span {
+    width: 5px;
+    height: 5px;
+    position: absolute;
+    border-radius: 50%;
+    background: var(--primary-color);
+    box-shadow: 0 0 18px currentColor;
+    animation: particleLift 7s ease-in-out infinite;
+}
+
+.login-particles span:nth-child(1) { left: 18%; bottom: 18%; color: #00e5ff; }
+.login-particles span:nth-child(2) { left: 30%; top: 22%; color: #ff3df2; animation-delay: 1.2s; }
+.login-particles span:nth-child(3) { right: 25%; top: 18%; color: #a3ff12; animation-delay: 2s; }
+.login-particles span:nth-child(4) { right: 15%; bottom: 28%; color: #ffb000; animation-delay: 3s; }
+.login-particles span:nth-child(5) { left: 9%; top: 55%; color: #38bdf8; animation-delay: 4s; }
+.login-particles span:nth-child(6) { right: 38%; bottom: 14%; color: #ff4d6d; animation-delay: 5s; }
+
+@keyframes gridMove {
+    from { background-position: 0 0; }
+    to { background-position: 56px 56px; }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes particleLift {
+    0%, 100% { opacity: 0.35; transform: translateY(0) scale(1); }
+    50% { opacity: 1; transform: translateY(-34px) scale(1.8); }
+}
+
+.app .container {
+    width: min(440px, calc(100% - 32px));
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(12, 18, 31, 0.92), rgba(5, 7, 13, 0.82));
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--glass-border);
+    display: grid;
+    grid-template-rows: 76px auto 26px;
+    overflow: hidden;
+    animation: slideUp 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 229, 255, 0.05);
+    position: relative;
+    z-index: 10;
+}
+
+.app .container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: var(--gradient-primary);
+    border-radius: 18px;
+    opacity: 0.65;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(34px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.app .container .container-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.app .container .container-header label {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 20pt;
+    font-weight: 800;
+}
+
+.app .container .container-header span {
+    color: var(--text-gray);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 8pt;
+}
+
+.app .container .container-content {
+    padding: 30px 28px;
+    display: flex;
+    flex-direction: column;
+}
+
+.login-copy {
+    margin-bottom: 22px;
+    display: grid;
+    gap: 7px;
+}
+
+.login-copy strong {
+    font-size: 20pt;
+    line-height: 1.1;
+}
+
+.login-copy span {
+    color: var(--text-gray);
+    line-height: 1.5;
+}
+
+.app .container .container-content > label {
+    color: var(--text-gray);
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.app .container .container-content .input-group {
+    height: 50px;
+    border: 1px solid var(--border-gray);
+    border-radius: 12px;
+    margin-bottom: 17px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: rgba(255, 255, 255, 0.055);
+    transition: var(--transition);
+}
+
+.app .container .container-content .input-group:focus-within {
+    border-color: var(--primary-color);
+    background: rgba(0, 229, 255, 0.08);
+    box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.08), 0 0 28px rgba(0, 229, 255, 0.16);
+    transform: translateY(-1px);
+}
+
+.app .container .container-content .input-group img {
+    height: 20px;
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.68;
+    filter: invert(1);
+}
+
+.app .container .container-content input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 12px;
+    box-sizing: border-box;
+    padding: 0 14px 0 50px;
+    font-size: 11pt;
+    font-family: inherit;
+    color: var(--text-dark);
+    transition: var(--transition);
+    background: transparent;
+}
+
+.app .container .container-content input::placeholder {
+    color: rgba(152, 171, 194, 0.64);
+}
+
+.app .container .container-content input.error {
+    box-shadow: inset 0 0 0 1px var(--red);
+    background: var(--error-background);
+}
+
+.app .container .container-content p {
+    text-align: right;
+    margin: 4px 0 20px 0;
+    color: var(--text-gray);
+}
+
+.app .container .container-content label span,
+.app .container .container-content p span {
+    background: var(--gradient-success);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.app .container .container-content button {
+    height: 50px;
+    border: none;
+    border-radius: 12px;
+    background: var(--gradient-primary);
+    color: white;
+    margin-bottom: 16px;
+    font-weight: 800;
+    font-size: 11pt;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 12px 30px rgba(255, 61, 242, 0.25);
+}
+
+.app .container .container-content button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 45px rgba(0, 229, 255, 0.26);
+    filter: saturate(1.2);
+}
+
+.app .container .container-content button:active {
+    transform: translateY(-1px);
+}
+
+.app .container .container-content > label:last-child {
+    color: var(--text-gray);
+    text-align: center;
+    cursor: pointer;
+}
+
+.app .container .container-footer {
+    width: 100%;
+    color: rgba(152, 171, 194, 0.65);
+    font-size: 8pt;
+    text-align: center;
+}
+
+@media (max-width: 520px) {
+    .app {
+        align-items: flex-start;
+        padding: 18px 0;
+    }
+
+    .app .container {
+        grid-template-rows: 70px auto 26px;
+    }
+
+    .app .container .container-content {
+        padding: 24px 20px;
+    }
+}

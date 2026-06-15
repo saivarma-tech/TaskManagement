@@ -1,0 +1,628 @@
+.tmanager {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: 60px calc(100% - 95px) 35px;
+    position: relative;
+}
+
+.tmanager .tmanager-header {
+    font-size: 14pt;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--border-color);
+    padding: 0 25px;
+    gap: 20px;
+}
+
+.tmanager .tmanager-header label {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    white-space: nowrap;
+}
+
+.tmanager .tmanager-header div {
+    font-size: 10pt;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-grow: 1;
+}
+
+.tmanager .tmanager-header div input {
+    height: 40px;
+    flex-grow: 1;
+    min-width: 250px;
+    border: 2px solid var(--border-gray);
+    border-radius: 10px;
+    padding: 0 15px;
+    font-size: 10pt;
+    transition: var(--transition);
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.tmanager .tmanager-header div input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+    outline: none;
+    background: white;
+}
+
+.tmanager .tmanager-header div button {
+    height: 40px;
+    padding: 0 20px;
+    margin-right: 0;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background: var(--gradient-primary);
+    color: white;
+    font-weight: 600;
+    font-size: 10pt;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+}
+
+.tmanager .tmanager-header div button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+}
+
+.tmanager .tmanager-header .view-tabs {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 6px;
+}
+
+.tmanager .tmanager-header .view-tabs button {
+    min-width: 78px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--border-gray);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-gray);
+    box-shadow: none;
+}
+
+.tmanager .tmanager-header .view-tabs button.active,
+.tmanager .tmanager-header .view-tabs button:hover {
+    color: white;
+    border-color: rgba(0, 229, 255, 0.45);
+    background: var(--gradient-primary);
+    box-shadow: 0 8px 22px rgba(0, 229, 255, 0.16);
+}
+
+.tmanager .tmanager-content {
+    overflow: auto;
+    background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 50%, #faf5ff 100%);
+}
+
+.tmanager .tmanager-footer {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 2px solid var(--border-color);
+    padding: 0 25px;
+}
+
+.tmanager .tmanager-footer button {
+    margin-left: 5px;
+    height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: var(--gradient-success);
+    font-weight: 600;
+    font-size: 10pt;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.tmanager .tmanager-footer button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+.tmanager .tmanager-footer .pages {
+    margin-right: 0;
+    display: flex;
+    gap: 6px;
+}
+
+.tmanager .tmanager-footer .pages label {
+    padding: 7px 12px;
+    background: var(--background-secondary);
+    border: 1.5px solid var(--border-gray);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 10pt;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.tmanager .tmanager-footer .pages label:hover {
+    border-color: var(--primary-color);
+    background: white;
+}
+
+.tmanager .tmanager-footer .pages label.active {
+    color: white;
+    background: var(--gradient-primary);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+}
+
+.tmanager .tmanager-content table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tmanager .tmanager-content table thead {
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    font-weight: 700;
+}
+
+.tmanager .tmanager-content table tr th {
+    padding: 14px;
+    height: 48px;
+    border-bottom: 2px solid var(--border-color);
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(236, 72, 153, 0.05) 100%);
+    color: var(--primary-color);
+    text-align: left;
+    font-size: 10pt;
+}
+
+.tmanager .tmanager-content table tr td {
+    padding: 14px;
+    height: 48px;
+    border-bottom: 1px solid var(--border-gray);
+    color: var(--text-dark);
+}
+
+.tmanager .tmanager-content table tr:nth-child(even) {
+    background: rgba(124, 58, 237, 0.02);
+}
+
+.tmanager .tmanager-content table tr:hover {
+    background: rgba(124, 58, 237, 0.06);
+}
+
+.tmanager .tmanager-content table tr td img {
+    height: 18px;
+    width: 18px;
+    margin: 0 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    opacity: 0.6;
+}
+
+.tmanager .tmanager-content table tr td img:hover {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(124, 58, 237, 0.4));
+}
+
+.tmanager .team-view,
+.tmanager .status-view,
+.tmanager .activity-view {
+    padding: 18px;
+}
+
+.tmanager .team-section {
+    margin-bottom: 18px;
+}
+
+.tmanager .team-section header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+.tmanager .team-section header strong,
+.tmanager .status-view h3 {
+    color: var(--primary-color);
+}
+
+.tmanager .team-section header span {
+    color: var(--text-gray);
+    font-weight: 700;
+}
+
+.tmanager .status-columns,
+.tmanager .status-view {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.tmanager .status-columns article,
+.tmanager .status-view section,
+.tmanager .activity-view article {
+    min-height: 120px;
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.045);
+    padding: 14px;
+}
+
+.tmanager .status-columns h4,
+.tmanager .status-view h3 {
+    margin: 0 0 12px;
+    font-size: 11pt;
+}
+
+.tmanager .task-card {
+    display: grid;
+    gap: 5px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--primary-color);
+    border-radius: 6px;
+    background: rgba(0, 229, 255, 0.06);
+    padding: 10px;
+}
+
+.tmanager .task-card b,
+.tmanager .activity-view strong {
+    color: var(--text-dark);
+}
+
+.tmanager .task-card span,
+.tmanager .activity-view span {
+    color: var(--text-gray);
+    line-height: 1.4;
+}
+
+.tmanager .task-card small,
+.tmanager .activity-view small {
+    color: var(--primary-color);
+}
+
+.tmanager .activity-view {
+    display: grid;
+    gap: 10px;
+}
+
+.tmanager .activity-view article {
+    min-height: auto;
+    display: grid;
+    gap: 5px;
+}
+
+.tmanager .overlay {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: rgb(0, 0, 0, 0.3);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.tmanager .overlay .popup{
+    width: 400px;
+    padding: 20px;
+    background: var(--background);
+    border-radius: 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+.tmanager .overlay .popup .close{
+    font-size: 16pt;
+    position: absolute;
+    top: 0;
+    right: 10px;
+}
+.tmanager .overlay .popup .close:hover{
+    cursor: pointer;
+    opacity: 0.6;
+}
+.tmanager .overlay .popup h3{
+    margin: 0;
+    color: var(--primary-blue);
+}
+.tmanager .overlay .popup label{
+    margin-top: 7px;
+    margin-bottom: 3px;
+}
+.tmanager .overlay .popup select,
+.tmanager .overlay .popup input
+{
+    height: 28px;
+    border: 1px solid var(--border-gray);
+    border-radius: 4px;
+}
+.tmanager .overlay .popup select{
+    height: 33px;
+}
+.tmanager .overlay .popup textarea{
+    border: 1px solid var(--border-gray);
+    border-radius: 4px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.tmanager .overlay .popup button{
+    border: none;
+    height: 35px;
+    color: var(--background);
+    background: var(--secondary-color);
+    border-radius: 4px;
+    margin-top: 15px;
+}
+.tmanager .overlay .popup button:hover{
+    cursor: pointer;
+    opacity: 0.6;
+}
+.tmanager .tmanager-header div input.error,
+.tmanager .overlay .popup textarea.error,
+.tmanager .overlay .popup select.error,
+.tmanager .overlay .popup input.error {
+    border: 1px solid red;
+    background: var(--error-background);
+}
+.tmanager .overlay .popup .dropdown{
+    z-index: 999;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+.tmanager .overlay .popup .dropdown ul{
+    position: absolute;
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    width: calc(100% - 1.5px);
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 999;
+    list-style: none;
+    left: 0;
+    margin: 0;
+    padding: 0;
+    margin-top: 30px;
+    box-shadow: 0px 3px 8px rgb(200,200,200)
+}
+.tmanager .overlay .popup .dropdown ul li{
+    padding: 8px;
+    cursor: pointer;
+}
+.tmanager .overlay .popup .dropdown ul li.active,
+.tmanager .overlay .popup .dropdown ul li:hover{
+    background: var(--ddhover);
+}
+
+.tmanager {
+    color: var(--text-dark);
+    animation: moduleIn 0.45s ease;
+}
+
+.tmanager .tmanager-header,
+.tmanager .tmanager-footer {
+    background: rgba(8, 11, 18, 0.82);
+    border-color: var(--border-color);
+    backdrop-filter: blur(14px);
+}
+
+.tmanager .tmanager-header label {
+    background: var(--gradient-success);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.tmanager .tmanager-header div input,
+.tmanager .overlay .popup select,
+.tmanager .overlay .popup input,
+.tmanager .overlay .popup textarea {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-gray);
+    color: var(--text-dark);
+    border-radius: 10px;
+    padding: 0 10px;
+}
+
+.tmanager .tmanager-header div input::placeholder,
+.tmanager .overlay .popup input::placeholder,
+.tmanager .overlay .popup textarea::placeholder {
+    color: rgba(152, 171, 194, 0.68);
+}
+
+.tmanager .overlay .popup select {
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.tmanager .overlay .popup select option {
+    background: #0e1523;
+    color: var(--text-dark);
+}
+
+.tmanager .overlay .popup select option:checked,
+.tmanager .overlay .popup select option:hover {
+    background: #26324a;
+    color: #ffffff;
+}
+
+.tmanager .overlay .popup textarea {
+    padding-top: 8px;
+}
+
+.tmanager .tmanager-header div input:focus,
+.tmanager .overlay .popup select:focus,
+.tmanager .overlay .popup input:focus,
+.tmanager .overlay .popup textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.08);
+    outline: none;
+}
+
+.tmanager .tmanager-content {
+    background: transparent;
+}
+
+.tmanager .tmanager-content table {
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    padding: 10px 16px;
+}
+
+.tmanager .tmanager-content table thead {
+    background: rgba(5, 7, 13, 0.88);
+}
+
+.tmanager .tmanager-content table tr th {
+    background: rgba(0, 229, 255, 0.08);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--primary-color);
+}
+
+.tmanager .tmanager-content table tr td {
+    background: rgba(255, 255, 255, 0.045);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    color: var(--text-dark);
+}
+
+.tmanager .tmanager-content table tr td:first-child {
+    border-radius: 12px 0 0 12px;
+}
+
+.tmanager .tmanager-content table tr td:last-child {
+    border-radius: 0 12px 12px 0;
+}
+
+.tmanager .tmanager-content table tr:nth-child(even) {
+    background: transparent;
+}
+
+.tmanager .tmanager-content table tr:hover td {
+    background: rgba(0, 229, 255, 0.09);
+    transform: translateY(-1px);
+}
+
+.tmanager .tmanager-content table tr td img {
+    filter: invert(1);
+    opacity: 0.78;
+}
+
+.tmanager .tmanager-footer .pages label {
+    color: var(--text-gray);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--border-gray);
+}
+
+.tmanager .tmanager-footer .pages label:hover,
+.tmanager .tmanager-footer .pages label.active {
+    color: white;
+    background: var(--gradient-primary);
+}
+
+.tmanager .overlay {
+    background: rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(8px);
+    z-index: 20;
+}
+
+.tmanager .overlay .popup {
+    background: linear-gradient(145deg, rgba(14, 21, 35, 0.96), rgba(5, 7, 13, 0.94));
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-dark);
+    animation: popIn 0.35s ease;
+}
+
+.tmanager .overlay .popup .close {
+    color: var(--text-gray);
+    top: 8px;
+    right: 14px;
+}
+
+.tmanager .overlay .popup h3 {
+    color: var(--primary-color);
+}
+
+.tmanager .overlay .popup label {
+    color: var(--text-gray);
+    font-weight: 700;
+}
+
+.tmanager .overlay .popup button {
+    color: white;
+    background: var(--gradient-primary);
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+.tmanager .overlay .popup button:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.tmanager .overlay .popup .dropdown ul {
+    background: var(--surface-strong);
+    border-color: var(--border-gray);
+    border-radius: 10px;
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+    margin-top: 34px;
+    overflow: hidden auto;
+}
+
+.tmanager .overlay .popup .dropdown ul li {
+    color: var(--text-dark);
+    background: rgba(14, 21, 35, 0.98);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    line-height: 1.35;
+    transition: var(--transition);
+}
+
+.tmanager .overlay .popup .dropdown ul li:last-child {
+    border-bottom: none;
+}
+
+.tmanager .overlay .popup .dropdown ul li.active,
+.tmanager .overlay .popup .dropdown ul li:hover {
+    background: rgba(0, 229, 255, 0.16);
+    color: #ffffff;
+}
+
+@keyframes moduleIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 980px) {
+    .tmanager {
+        grid-template-rows: auto calc(100% - 145px) 35px;
+    }
+
+    .tmanager .tmanager-header {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .tmanager .tmanager-header div {
+        width: 100%;
+    }
+
+    .tmanager .status-columns,
+    .tmanager .status-view {
+        grid-template-columns: 1fr;
+    }
+}
